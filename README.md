@@ -1,4 +1,4 @@
-# Hệ thống Quản trị & Thương mại Giải pháp Doanh nghiệp OneBS
+﻿# Hệ thống Quản trị & Bán hàng OneBS (Bản B)
 
 Website đa trang kết hợp Backend **Node.js + Express + PostgreSQL** giới thiệu và phân phối hệ sinh thái giải pháp doanh nghiệp **OneBS** (`One.POS`, `One.DMS`, `One.CRM`, `One.EAM`, `One.Ecommerce`, Thiết bị POS và Dịch vụ tư vấn triển khai SAP/Oracle ERP).
 
