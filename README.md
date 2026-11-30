@@ -107,3 +107,6 @@ npm test
 ## 🔒 Lưu ý bảo mật
 - Không commit file `.env` lên Git (đã được chặn trong `.gitignore`).
 - Khi triển khai thực tế, hãy thay đổi `AUTH_SECRET` và mật khẩu các tài khoản mẫu.
+
+---
+> C?p nh?t qu?n l� nh�nh theo chu?n GitHub Flow.
