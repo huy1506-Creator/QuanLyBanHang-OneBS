@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đơn hàng của tôi &amp; Kho Ứng dụng Bản quyền | OneBS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="orders">
+  <script src="layout.js"></script>
+  <script>mountOnebsHeader('orders');</script>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <nav class="breadcrumb-nav">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <span>Đơn hàng của tôi &amp; Kho Ứng dụng</span>
+      </nav>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 6px;">📦 ĐƠN HÀNG &amp; KHO LƯU TRỮ TÀI KHOẢN</h1>
+          <p id="vaultUserMeta" style="font-size: 14px; color: rgba(255, 255, 255, 0.85);">
+            Quản lý gói phần mềm đã mua, sửa thông tin chi nhánh, xóa, dọn trùng và khởi chạy ứng dụng trực tiếp.
+          </p>
+        </div>
+        <a href="/sanpham" class="btn btn-primary" style="text-decoration: none;">+ Mua thêm Giải pháp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <!-- KHI CHƯA ĐĂNG NHẬP -->
+    <div id="ordersVaultGuestPrompt" class="pos-catalog-card" style="text-align: center; padding: 48px 24px;">
+      <div style="font-size: 42px; margin-bottom: 10px;">🔐</div>
+      <h2 style="font-size: 20px; color: var(--text-dark); margin-bottom: 8px;">Vui lòng Đăng nhập để xem Đơn hàng &amp; Bản quyền của bạn</h2>
+      <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px;">
+        Mọi sản phẩm bạn đặt mua ở trang <strong>Giỏ hàng</strong> được đồng bộ trực tiếp vào tài khoản trên PostgreSQL (<code>onebs_db</code>).
+      </p>
+      <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" onclick="openAuthModal('LOGIN')">🔐 Đăng nhập ngay</button>
+        <button type="button" class="btn btn-success" onclick="openAuthModal('REGISTER')">📝 Đăng ký Tài khoản mới</button>
+      </div>
+    </div>
+
+    <!-- KHI ĐÃ ĐĂNG NHẬP (BẢN 1 · KHÁCH HÀNG) -->
+    <div id="ordersVaultWorkspace" style="display: none;">
+      <div id="vaultCustomerPanel">
+        <div id="vaultNoticeBanner" class="vault-notice" style="display: none;"></div>
+
+        <div class="vault-toolbar">
+          <div class="vault-stats-group">
+            <span class="vault-stat-chip">📦 Đang lưu: <strong id="vaultTotalPackages">0</strong> gói</span>
+            <span class="vault-stat-chip">👥 Tổng SL: <strong id="vaultTotalQty">0</strong></span>
+            <span id="vaultDupBadge" class="vault-stat-chip dup" style="display: none;">⚠️ Có gói trùng lặp</span>
+          </div>
+
+          <div class="vault-controls-group">
+            <input type="text" id="vaultSearchInput" class="input vault-search" placeholder="🔍 Tìm tên gói / License..." oninput="renderAccountVaultList()" />
+            <select id="vaultStatusFilter" class="input vault-select" onchange="renderAccountVaultList()">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="pending">⏳ Chờ Nhân viên duyệt</option>
+              <option value="active">✔ Đang kích hoạt</option>
+              <option value="paused">⏸️ Tạm khóa</option>
+              <option value="rejected">✕ Đã từ chối</option>
+            </select>
+            <button type="button" id="btnDedupeVault" class="btn btn-warning" style="padding: 8px 12px; font-size: 12.5px; display: none;" onclick="dedupeVaultItems()">
+              🧹 Dọn gói trùng cũ
+            </button>
+          </div>
+        </div>
+
+        <form id="vaultEditPanel" class="vault-edit-panel" style="display: none;" onsubmit="saveVaultItemEdit(event)">
+          <input type="hidden" id="editVaultItemKey" />
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <strong id="editVaultTitle" style="font-size: 14.5px; color: var(--onebs-blue);">✏️ Chỉnh sửa thông tin gói lưu trữ</strong>
+            <button type="button" class="btn btn-outline" style="padding: 3px 10px; font-size: 12px;" onclick="closeVaultEditForm()">✕ Hủy sửa</button>
+          </div>
+          <div class="vault-edit-grid">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Tên chi nhánh / Không gian triển khai</label>
+              <input type="text" id="editWorkspaceName" class="input" placeholder="VD: Quầy Thu ngân Chi nhánh Q1" required />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Số lượng gói / Tài khoản</label>
+              <input type="number" id="editVaultQty" class="input" min="1" max="999" required />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Trạng thái bản quyền</label>
+              <select id="editVaultStatus" class="input">
+                <option value="active">✔ Đang kích hoạt</option>
+                <option value="paused">⏸️ Tạm khóa / Bảo lưu</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label>Ghi chú sử dụng</label>
+              <input type="text" id="editVaultNote" class="input" placeholder="VD: Cài máy POS quầy 2, đã bàn giao..." />
+            </div>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px;">
+            <button type="button" class="btn btn-outline" onclick="closeVaultEditForm()">Hủy</button>
+            <button type="submit" class="btn btn-success">💾 Lưu thay đổi</button>
+          </div>
+        </form>
+
+        <div id="accountVaultList" class="vault-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>mountOnebsFooterAndModals('orders');</script>
+  <script src="script.js"></script>
+</body>
+</html>

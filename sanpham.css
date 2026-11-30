@@ -1,0 +1,57 @@
+/* sanpham.css – stylesheet riêng cho trang Sản phẩm */
+
+/* Grid hiển thị các gói sản phẩm */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.products-grid .product-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.products-grid .product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.product-card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.product-card .price-tag {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--onebs-blue);
+  margin: 0.5rem 0;
+}
+
+.product-card button {
+  margin-top: 0.5rem;
+}
+
+/* Filter bar – chỉ ví dụ */
+.products-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.products-filter select,
+.products-filter input {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}

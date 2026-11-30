@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ sinh thái Sản phẩm &amp; Bảng giá OneBS (One.POS, One.DMS, One.CRM)</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="sanpham.css" />
+</head>
+<body data-page="products">
+  <script src="layout.js"></script>
+  <script>mountOnebsHeader('products');</script>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <nav class="breadcrumb-nav">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <span>Sản phẩm &amp; Giải pháp OneBS</span>
+      </nav>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 6px;">HỆ SINH THÁI SẢN PHẨM &amp; BẢNG GIÁ ONEBS</h1>
+          <p style="font-size: 14px; color: rgba(255, 255, 255, 0.85);">
+            Bấm vào thẻ sản phẩm để xem chi tiết tính năng, hoặc nhấn <strong>"+ Chọn mua"</strong> để thêm vào Giỏ hàng.
+          </p>
+        </div>
+        <a href="/giohang" class="btn btn-warning" style="text-decoration: none; font-size: 13.5px;">
+          🧾 Tới Giỏ hàng (<span id="productsPageCartCount">0</span>) →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="posOrderSection" class="pos-live-section">
+    <div id="authStatusBanner" class="auth-status-banner locked"></div>
+
+    <div class="pos-catalog-card" style="max-width: 1280px; margin: 0 auto;">
+      <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; align-items: center;">
+        <input type="text" id="catalogSearch" class="input" style="flex: 1; min-width: 240px;"
+          placeholder="🔍 Tìm kiếm phần mềm (One.POS, One.DMS, One.CRM, One.EAM, One.Ecommerce) hoặc dịch vụ ERP..."
+          oninput="renderCatalog()" />
+        <a href="/giohang" class="btn btn-success" style="text-decoration: none; white-space: nowrap;">
+          💳 Thanh toán Giỏ hàng →
+        </a>
+      </div>
+
+      <div class="pos-cat-tabs">
+        <button class="pos-cat-btn active" onclick="filterCatalog('ALL', this)">Tất cả giải pháp (8)</button>
+        <button class="pos-cat-btn" onclick="filterCatalog('Phần mềm OneBS', this)">💻 Phần mềm OneBS</button>
+        <button class="pos-cat-btn" onclick="filterCatalog('Thiết bị POS', this)">🖨️ Thiết bị Phần cứng POS</button>
+        <button class="pos-cat-btn" onclick="filterCatalog('Dịch vụ ERP', this)">📊 Dịch vụ Tư vấn SAP / Oracle ERP</button>
+      </div>
+
+      <div id="posItemsGrid" class="pos-items-grid products-grid"></div>
+    </div>
+  </section>
+
+  <script>mountOnebsFooterAndModals('products');</script>
+  <script src="script.js"></script>
+  <script src="sanpham.js"></script>
+
+
+</body>
+</html>

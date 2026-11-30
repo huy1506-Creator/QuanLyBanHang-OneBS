@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giỏ hàng &amp; Thanh toán Trực tuyến | OneBS</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="giohang.css" />
+</head>
+<body data-page="cart">
+  <script src="layout.js"></script>
+  <script>mountOnebsHeader('cart');</script>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <nav class="breadcrumb-nav">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <span>Giỏ hàng &amp; Thanh toán</span>
+      </nav>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 6px;">GIỎ HÀNG &amp; CỔNG THANH TOÁN ONEBS</h1>
+          <p style="font-size: 14px; color: rgba(255, 255, 255, 0.85);">
+            Điều chỉnh số lượng, áp mã ưu đãi <strong>ONEBS10</strong> / <strong>VIP500</strong> và thanh toán để nhận Mã bản quyền vào tài khoản ngay.
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="/sanpham" class="btn btn-outline" style="text-decoration: none;">+ Chọn thêm Sản phẩm</a>
+          <a href="/donhang" class="btn btn-warning" style="text-decoration: none;">📦 Xem Đơn hàng đã mua</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cartSectionWrap" class="page-section">
+    <div id="authStatusBanner" class="auth-status-banner locked"></div>
+
+    <!-- THANH TIẾN TRÌNH 3 BƯỚC CHECKOUT -->
+    <div id="cartStepper" class="checkout-stepper" aria-label="Tiến trình thanh toán">
+      <button type="button" class="checkout-step active" data-step="1" onclick="goToCartStep(1)">
+        <span class="step-dot"></span>
+        <span class="step-label">Giỏ hàng</span>
+      </button>
+      <div class="checkout-step-line" id="stepLine12"></div>
+      <button type="button" class="checkout-step" data-step="2" onclick="goToCartStep(2)">
+        <span class="step-dot"></span>
+        <span class="step-label">Xác nhận</span>
+      </button>
+      <div class="checkout-step-line" id="stepLine23"></div>
+      <button type="button" class="checkout-step" data-step="3" onclick="goToCartStep(3)">
+        <span class="step-dot"></span>
+        <span class="step-label">Thanh toán</span>
+      </button>
+    </div>
+
+    <!-- KHUNG NỘI DUNG CHÍNH 3 BƯỚC -->
+    <div class="checkout-shell-card">
+      <!-- BƯỚC 1: GIỎ HÀNG -->
+      <div id="cartStep1View" class="checkout-shell-grid">
+        <div class="checkout-main-col">
+          <div class="checkout-col-header">
+            <div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;">
+              <h2 style="font-size: 20px; font-weight: 800; color: var(--text-dark); margin: 0;">Giỏ hàng</h2>
+              <span style="font-size: 13.5px; color: var(--text-muted);">(<span id="cartPageCountLabel">0</span> sản phẩm)</span>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="/sanpham" class="btn btn-outline" style="padding: 6px 12px; font-size: 12.5px; text-decoration: none;">+ Thêm sản phẩm</a>
+              <button type="button" class="btn btn-danger-outline" style="padding: 6px 12px; font-size: 12.5px;" onclick="clearCart()">Xóa giỏ</button>
+            </div>
+          </div>
+
+          <div id="cartItemsList" class="checkout-items-stack"></div>
+        </div>
+
+        <aside class="checkout-side-col">
+          <!-- 3 mục mở rộng gọn giống giao diện mẫu -->
+          <div class="checkout-accordion-group">
+            <div class="checkout-acc-item">
+              <button type="button" class="checkout-acc-trigger" onclick="toggleCartSidebarPanel('ref')">
+                <span>Bạn có mã giới thiệu?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+              </button>
+              <div id="cartPanelRef" class="checkout-acc-body">
+                <div style="display: flex; gap: 6px;">
+                  <input type="text" id="refCodeInput" class="input" style="padding: 8px 10px; font-size: 13px;" placeholder="Nhập mã đối tác / sale OneBS..." />
+                  <button type="button" class="btn btn-outline" style="padding: 8px 12px; font-size: 12.5px; white-space: nowrap;" onclick="applyReferralCode()">Lưu</button>
+                </div>
+                <div id="refCodeMsg" style="font-size: 12px; margin-top: 5px; color: #16a34a; display: none;"></div>
+              </div>
+            </div>
+
+            <div class="checkout-acc-item">
+              <button type="button" class="checkout-acc-trigger" onclick="toggleCartSidebarPanel('promo')">
+                <span>Bạn có mã ưu đãi?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>
+                </svg>
+              </button>
+              <div id="cartPanelPromo" class="checkout-acc-body">
+                <div style="display: flex; gap: 6px;">
+                  <input type="text" id="promoCodeInput" class="input" style="padding: 8px 10px; font-size: 13px;" placeholder="Nhập ONEBS10 hoặc VIP500" />
+                  <button type="button" class="btn btn-outline" style="padding: 8px 12px; font-size: 12.5px; white-space: nowrap;" onclick="applyPromoCode()">Áp dụng</button>
+                </div>
+                <div id="promoMsg" style="font-size: 12px; margin-top: 6px; display: none;"></div>
+              </div>
+            </div>
+
+            <div class="checkout-acc-item">
+              <button type="button" class="checkout-acc-trigger" onclick="toggleCartSidebarPanel('gift')">
+                <span>Bạn muốn tặng / bàn giao cho đơn vị khác?</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                </svg>
+              </button>
+              <div id="cartPanelGift" class="checkout-acc-body">
+                <input type="text" id="giftRecipientInput" class="input" style="padding: 8px 10px; font-size: 13px;" placeholder="VD: Chi nhánh Miền Nam / email người nhận..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 14px; margin-bottom: 14px;">
+            <label style="font-size: 13.5px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; display: block;">
+              Email của bạn <span style="color: #ef4444;">*</span>
+            </label>
+            <input type="email" id="checkoutEmailInput" class="input" placeholder="Email nhận thông tin đơn hàng &amp; bản quyền" oninput="syncCheckoutEmail(this.value)" />
+          </div>
+
+          <div class="checkout-summary-block">
+            <div style="font-size: 15px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px;">Thanh toán</div>
+            <div class="checkout-sum-row">
+              <span>Tổng giá trị sản phẩm</span>
+              <strong id="lblSubtotal">0 ₫</strong>
+            </div>
+            <div class="checkout-sum-row" id="rowDiscountLine" style="display: none; color: #16a34a;">
+              <span>Chiết khấu ưu đãi</span>
+              <strong id="lblDiscount">-0 ₫</strong>
+            </div>
+            <div class="checkout-sum-row">
+              <span>Thuế GTGT (VAT 8%)</span>
+              <strong id="lblVat">0 ₫</strong>
+            </div>
+            <div class="checkout-sum-total">
+              <span>Số tiền cần thanh toán</span>
+              <strong id="lblGrandTotal">0 ₫</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn checkout-btn-blue" onclick="goToCartStep(2)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            Thanh toán siêu tốc
+          </button>
+        </aside>
+      </div>
+
+      <!-- BƯỚC 2: XÁC NHẬN PHƯƠNG THỨC THANH TOÁN & EMAIL -->
+      <div id="cartStep2View" class="checkout-shell-grid" style="display: none;">
+        <div class="checkout-main-col">
+          <h2 style="font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 16px;">Chọn phương thức thanh toán</h2>
+
+          <div class="checkout-methods-grid">
+            <label class="checkout-method-card active" id="methodCardVIETQR" onclick="selectPaymentTab('VIETQR')">
+              <span class="method-radio"></span>
+              <div class="method-icon-box" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="2" width="14" height="20" rx="2"/><rect x="8.5" y="6" width="7" height="7" rx="1"/><path d="M12 17h.01"/>
+                </svg>
+              </div>
+              <div class="method-text">
+                <strong>Chuyển khoản ngân hàng - Mua siêu tốc</strong>
+                <span>Quét mã VietQR thanh toán tự động 24/7</span>
+              </div>
+            </label>
+
+            <label class="checkout-method-card" id="methodCardCARD" onclick="selectPaymentTab('CARD')">
+              <span class="method-radio"></span>
+              <div class="method-icon-box" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/>
+                </svg>
+              </div>
+              <div class="method-text">
+                <strong>Thanh toán bằng thẻ ATM / Quốc tế qua Napas</strong>
+                <span>Thẻ ATM nội địa, Visa / MasterCard qua Napas</span>
+              </div>
+            </label>
+
+            <label class="checkout-method-card" id="methodCardCASH" onclick="selectPaymentTab('CASH')">
+              <span class="method-radio"></span>
+              <div class="method-icon-box" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>
+                </svg>
+              </div>
+              <div class="method-text">
+                <strong>Thanh toán Tiền mặt / Hợp đồng doanh nghiệp</strong>
+                <span>Thanh toán trực tiếp hoặc đối soát hợp đồng B2B</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="checkout-step2-note">
+            <span>ℹ️</span>
+            <span>Sau khi nhấn <strong>Xác nhận thanh toán</strong>, hệ thống sẽ mở cổng thanh toán tương ứng để hoàn tất và cấp License ngay vào tài khoản.</span>
+          </div>
+        </div>
+
+        <aside class="checkout-side-col">
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label style="font-size: 13.5px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; display: block;">
+              Email của bạn <span style="color: #ef4444;">*</span>
+            </label>
+            <input type="email" id="checkoutEmailConfirmInput" class="input" placeholder="Email nhận thông tin đơn hàng" oninput="syncCheckoutEmail(this.value)" />
+          </div>
+
+          <div class="checkout-einvoice-row">
+            <label for="eInvoiceToggle" style="font-size: 14px; font-weight: 700; color: var(--text-dark); cursor: pointer;">Hóa đơn điện tử</label>
+            <label class="checkout-switch">
+              <input type="checkbox" id="eInvoiceToggle" onchange="toggleEInvoice(this.checked)" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div id="eInvoiceFieldsBox" style="display: none; margin-bottom: 14px;">
+            <div class="form-group" style="margin-bottom: 8px;">
+              <input type="text" id="eInvoiceTaxInput" class="input" style="padding: 8px 10px; font-size: 13px;" placeholder="Mã số thuế doanh nghiệp *" />
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <input type="text" id="eInvoiceCompanyInput" class="input" style="padding: 8px 10px; font-size: 13px;" placeholder="Tên công ty xuất hóa đơn VAT" />
+            </div>
+          </div>
+
+          <div class="checkout-summary-block">
+            <div style="font-size: 15px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px;">Thanh toán</div>
+            <div class="checkout-sum-total" style="border-top: none; padding-top: 0; margin-top: 0;">
+              <span>Số tiền cần thanh toán</span>
+              <strong id="lblStep2Total">0 ₫</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn checkout-btn-emerald" onclick="goToCartStep(3)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            Xác nhận thanh toán
+          </button>
+
+          <div style="text-align: center; margin-top: 12px;">
+            <button type="button" class="checkout-back-link" onclick="goToCartStep(1)">
+              ‹ Trở về Giỏ hàng
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- BƯỚC 3: HIỂN THỊ MÃ QR / CỔNG THANH TOÁN & HOÀN TẤT -->
+      <div id="cartStep3View" style="display: none;">
+        <div id="cartStep3PayGrid" class="checkout-shell-grid">
+          <div class="checkout-main-col">
+            <h2 id="step3MethodHeading" style="font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 14px;">
+              Quét mã VietQR để thanh toán đơn hàng
+            </h2>
+
+            <div id="boxPayQr" class="pay-qr-box" style="margin-top: 0;">
+              <div style="font-weight: 700; color: #0095d9; margin-bottom: 10px; font-size: 14px;">Quét mã QR Ngân hàng để thanh toán &amp; kích hoạt tự động</div>
+              <div style="width: 196px; margin: 0 auto 12px; background: #ffffff; padding: 12px 12px 10px; border-radius: 12px; border: 1.5px solid #cbd5e1; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); text-align: center;">
+                <div style="font-size: 11px; font-weight: 800; letter-spacing: 0.5px; color: #005b9f; margin-bottom: 6px;">VIET<span style="color:#e11d48;">QR</span> • NAPAS 24/7</div>
+                <svg viewBox="0 0 41 41" width="150" height="150" shape-rendering="crispEdges" role="img" aria-label="VietQR MBBank 0909888999">
+                  <rect width="41" height="41" fill="#ffffff"/>
+                  <path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM12,2h1v1h-1zM14,2h1v1h-1zM16,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM35,2h1v1h-1zM36,2h1v1h-1zM37,2h1v1h-1zM38,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM12,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM23,3h1v1h-1zM27,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM32,3h1v1h-1zM38,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM14,4h1v1h-1zM16,4h1v1h-1zM17,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM26,4h1v1h-1zM29,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM35,4h1v1h-1zM36,4h1v1h-1zM38,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM14,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM22,5h1v1h-1zM25,5h1v1h-1zM27,5h1v1h-1zM29,5h1v1h-1zM30,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM35,5h1v1h-1zM36,5h1v1h-1zM38,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM11,6h1v1h-1zM15,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM28,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM35,6h1v1h-1zM36,6h1v1h-1zM38,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM20,7h1v1h-1zM23,7h1v1h-1zM26,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM32,7h1v1h-1zM38,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM30,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM35,8h1v1h-1zM36,8h1v1h-1zM37,8h1v1h-1zM38,8h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM26,9h1v1h-1zM29,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM11,10h1v1h-1zM13,10h1v1h-1zM16,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM27,10h1v1h-1zM29,10h1v1h-1zM30,10h1v1h-1zM31,10h1v1h-1zM32,10h1v1h-1zM34,10h1v1h-1zM35,10h1v1h-1zM36,10h1v1h-1zM37,10h1v1h-1zM38,10h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM28,11h1v1h-1zM31,11h1v1h-1zM35,11h1v1h-1zM37,11h1v1h-1zM3,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM17,12h1v1h-1zM18,12h1v1h-1zM23,12h1v1h-1zM26,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM32,12h1v1h-1zM38,12h1v1h-1zM2,13h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM9,13h1v1h-1zM14,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM26,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM32,13h1v1h-1zM35,13h1v1h-1zM38,13h1v1h-1zM2,14h1v1h-1zM4,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM14,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM27,14h1v1h-1zM29,14h1v1h-1zM30,14h1v1h-1zM32,14h1v1h-1zM33,14h1v1h-1zM34,14h1v1h-1zM36,14h1v1h-1zM38,14h1v1h-1zM6,15h1v1h-1zM10,15h1v1h-1zM12,15h1v1h-1zM22,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM28,15h1v1h-1zM31,15h1v1h-1zM35,15h1v1h-1zM37,15h1v1h-1zM2,16h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM10,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM22,16h1v1h-1zM23,16h1v1h-1zM29,16h1v1h-1zM32,16h1v1h-1zM35,16h1v1h-1zM38,16h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM16,17h1v1h-1zM18,17h1v1h-1zM23,17h1v1h-1zM26,17h1v1h-1zM32,17h1v1h-1zM35,17h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM11,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM16,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM30,18h1v1h-1zM31,18h1v1h-1zM32,18h1v1h-1zM33,18h1v1h-1zM34,18h1v1h-1zM36,18h1v1h-1zM38,18h1v1h-1zM2,19h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM14,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM22,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM28,19h1v1h-1zM32,19h1v1h-1zM35,19h1v1h-1zM37,19h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM20,20h1v1h-1zM23,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM32,20h1v1h-1zM38,20h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM9,21h1v1h-1zM11,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM18,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM23,21h1v1h-1zM26,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM32,21h1v1h-1zM33,21h1v1h-1zM35,21h1v1h-1zM38,21h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM12,22h1v1h-1zM14,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM27,22h1v1h-1zM29,22h1v1h-1zM30,22h1v1h-1zM32,22h1v1h-1zM33,22h1v1h-1zM34,22h1v1h-1zM36,22h1v1h-1zM38,22h1v1h-1zM2,23h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM7,23h1v1h-1zM10,23h1v1h-1zM12,23h1v1h-1zM16,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM22,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM31,23h1v1h-1zM35,23h1v1h-1zM37,23h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM12,24h1v1h-1zM14,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM29,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM35,24h1v1h-1zM38,24h1v1h-1zM3,25h1v1h-1zM5,25h1v1h-1zM9,25h1v1h-1zM11,25h1v1h-1zM16,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM26,25h1v1h-1zM29,25h1v1h-1zM32,25h1v1h-1zM33,25h1v1h-1zM35,25h1v1h-1zM38,25h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM22,26h1v1h-1zM27,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM32,26h1v1h-1zM33,26h1v1h-1zM34,26h1v1h-1zM36,26h1v1h-1zM38,26h1v1h-1zM2,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM7,27h1v1h-1zM9,27h1v1h-1zM10,27h1v1h-1zM16,27h1v1h-1zM22,27h1v1h-1zM24,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM31,27h1v1h-1zM35,27h1v1h-1zM37,27h1v1h-1zM2,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM9,28h1v1h-1zM10,28h1v1h-1zM11,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM19,28h1v1h-1zM23,28h1v1h-1zM26,28h1v1h-1zM29,28h1v1h-1zM32,28h1v1h-1zM35,28h1v1h-1zM36,28h1v1h-1zM38,28h1v1h-1zM2,29h1v1h-1zM6,29h1v1h-1zM9,29h1v1h-1zM11,29h1v1h-1zM14,29h1v1h-1zM17,29h1v1h-1zM23,29h1v1h-1zM24,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM32,29h1v1h-1zM34,29h1v1h-1zM35,29h1v1h-1zM38,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM12,30h1v1h-1zM15,30h1v1h-1zM17,30h1v1h-1zM18,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM36,30h1v1h-1zM38,30h1v1h-1zM10,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM16,31h1v1h-1zM21,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM26,31h1v1h-1zM28,31h1v1h-1zM30,31h1v1h-1zM34,31h1v1h-1zM35,31h1v1h-1zM37,31h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM8,32h1v1h-1zM12,32h1v1h-1zM14,32h1v1h-1zM15,32h1v1h-1zM17,32h1v1h-1zM20,32h1v1h-1zM23,32h1v1h-1zM26,32h1v1h-1zM27,32h1v1h-1zM28,32h1v1h-1zM30,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM38,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM10,33h1v1h-1zM11,33h1v1h-1zM14,33h1v1h-1zM16,33h1v1h-1zM17,33h1v1h-1zM20,33h1v1h-1zM23,33h1v1h-1zM24,33h1v1h-1zM25,33h1v1h-1zM26,33h1v1h-1zM28,33h1v1h-1zM29,33h1v1h-1zM30,33h1v1h-1zM34,33h1v1h-1zM35,33h1v1h-1zM38,33h1v1h-1zM2,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM8,34h1v1h-1zM15,34h1v1h-1zM18,34h1v1h-1zM19,34h1v1h-1zM20,34h1v1h-1zM22,34h1v1h-1zM27,34h1v1h-1zM29,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1zM34,34h1v1h-1zM36,34h1v1h-1zM37,34h1v1h-1zM38,34h1v1h-1zM2,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM8,35h1v1h-1zM10,35h1v1h-1zM13,35h1v1h-1zM14,35h1v1h-1zM16,35h1v1h-1zM21,35h1v1h-1zM23,35h1v1h-1zM24,35h1v1h-1zM25,35h1v1h-1zM26,35h1v1h-1zM28,35h1v1h-1zM29,35h1v1h-1zM32,35h1v1h-1zM33,35h1v1h-1zM34,35h1v1h-1zM35,35h1v1h-1zM2,36h1v1h-1zM4,36h1v1h-1zM5,36h1v1h-1zM6,36h1v1h-1zM8,36h1v1h-1zM12,36h1v1h-1zM14,36h1v1h-1zM17,36h1v1h-1zM18,36h1v1h-1zM23,36h1v1h-1zM26,36h1v1h-1zM29,36h1v1h-1zM31,36h1v1h-1zM37,36h1v1h-1zM38,36h1v1h-1zM2,37h1v1h-1zM8,37h1v1h-1zM10,37h1v1h-1zM12,37h1v1h-1zM17,37h1v1h-1zM18,37h1v1h-1zM20,37h1v1h-1zM21,37h1v1h-1zM23,37h1v1h-1zM30,37h1v1h-1zM32,37h1v1h-1zM33,37h1v1h-1zM34,37h1v1h-1zM35,37h1v1h-1zM38,37h1v1h-1zM2,38h1v1h-1zM3,38h1v1h-1zM4,38h1v1h-1zM5,38h1v1h-1zM6,38h1v1h-1zM7,38h1v1h-1zM8,38h1v1h-1zM15,38h1v1h-1zM17,38h1v1h-1zM18,38h1v1h-1zM19,38h1v1h-1zM20,38h1v1h-1zM22,38h1v1h-1zM27,38h1v1h-1zM29,38h1v1h-1zM32,38h1v1h-1zM36,38h1v1h-1zM37,38h1v1h-1zM38,38h1v1h-1z" fill="#0f172a"/>
+                </svg>
+                <div style="font-size: 10.5px; font-weight: 700; color: #1e293b; margin-top: 6px;">MB BANK • 0909888999</div>
+              </div>
+              <div style="font-size: 13px;">Thụ hưởng: <strong>CÔNG TY CỔ PHẦN ONEBS (MBBank)</strong></div>
+              <div style="font-size: 14px; margin-top: 4px;">Số tiền: <strong id="qrPayAmount" style="color: #ef4444;">0 ₫</strong></div>
+              <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+                <button type="button" class="btn btn-outline" style="padding: 5px 12px; font-size: 12px;" onclick="copySupportInfo('0909888999', 'Số tài khoản MBBank')">📋 Copy STK: 0909888999</button>
+              </div>
+            </div>
+
+            <div id="boxPayCard" class="checkout-step3-form" style="display: none;">
+              <div class="form-group">
+                <label>Số thẻ Ngân hàng (ATM nội địa Napas / Visa / MasterCard)</label>
+                <input type="text" class="input" value="4221 •••• •••• 8899" />
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div class="form-group">
+                  <label>Ngày hết hạn</label>
+                  <input type="text" class="input" value="12/28" />
+                </div>
+                <div class="form-group">
+                  <label>Mã bảo mật CVV</label>
+                  <input type="password" class="input" value="888" />
+                </div>
+              </div>
+            </div>
+
+            <div id="boxPayCash" class="checkout-step3-form" style="display: none;">
+              <div class="form-group">
+                <label>Số tiền thanh toán trực tiếp / Hợp đồng (VNĐ)</label>
+                <input type="number" id="cashGivenInput" class="input" />
+              </div>
+              <p style="font-size: 13px; color: var(--text-muted);">
+                Nhân viên OneBS sẽ xác nhận thu hộ tại văn phòng (Số 2 Nguyễn Hoàng, Hà Nội) hoặc đối soát theo hợp đồng triển khai.
+              </p>
+            </div>
+          </div>
+
+          <aside class="checkout-side-col">
+            <div style="font-size: 15px; font-weight: 800; color: var(--text-dark); margin-bottom: 12px;">Thông tin xác nhận</div>
+            <div class="checkout-sum-row">
+              <span>Tài khoản nhận</span>
+              <strong id="step3BuyerLabel">Khách hàng</strong>
+            </div>
+            <div class="checkout-sum-row">
+              <span>Email nhận đơn</span>
+              <strong id="step3EmailLabel">—</strong>
+            </div>
+            <div class="checkout-sum-row">
+              <span>Hóa đơn điện tử</span>
+              <strong id="step3EInvoiceLabel">Không</strong>
+            </div>
+            <div class="checkout-sum-total">
+              <span>Số tiền thanh toán</span>
+              <strong id="lblStep3Total">0 ₫</strong>
+            </div>
+
+            <button type="button" id="btnStep3Confirm" class="btn checkout-btn-blue" style="margin-top: 14px;" onclick="confirmPaymentSuccess()">
+              📨 Gửi Xác nhận Thanh toán (Chờ Duyệt)
+            </button>
+
+            <p id="step3RoleNotice" style="font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.45;">
+              Đơn hàng của Khách Hàng sẽ chuyển tới <strong>Nhân Viên / Admin</strong> kiểm tra giao dịch trước khi kích hoạt License Key.
+            </p>
+
+            <div style="text-align: center; margin-top: 12px;">
+              <button type="button" class="checkout-back-link" onclick="goToCartStep(2)">
+                ‹ Đổi phương thức thanh toán
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <div id="checkoutSuccessPanel" class="checkout-success-panel" style="display: none;"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>mountOnebsFooterAndModals('cart');</script>
+  <script src="script.js"></script>
+</body>
+</html>

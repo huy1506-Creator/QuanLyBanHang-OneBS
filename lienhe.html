@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liên hệ &amp; Trung tâm Hỗ trợ OneBS | Tài liệu Hướng dẫn 24/7</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="contact">
+  <script src="layout.js"></script>
+  <script>mountOnebsHeader('contact');</script>
+
+  <!-- THANH SUB-HEADER DOCS & TÌM KIẾM NHANH GIỐNG GITBOOK -->
+  <section class="docs-topbar-wrap">
+    <div class="docs-topbar">
+      <div class="docs-brand-pill">
+        <span class="docs-brand-icon" aria-hidden="true">📘</span>
+        <strong>Trung tâm Hỗ trợ &amp; Tài liệu OneBS</strong>
+        <span class="docs-brand-sep">/</span>
+        <span id="docsBreadcrumbCurrent" style="color: var(--text-muted); font-size: 13px;">Liên hệ và hỗ trợ</span>
+      </div>
+
+      <div class="docs-search-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="docsSearchInput" placeholder="Search tài liệu, liên hệ, bảo hành..." oninput="filterDocsSidebar(this.value)" />
+        <kbd class="docs-kbd">Ctrl K</kbd>
+      </div>
+    </div>
+  </section>
+
+  <!-- BỐ CỤC 2 CỘT GITBOOK CO GIÃN THÔNG MINH (SIDEBAR MỞ RỘNG / THU GỌN DẠNG ICON RAIL NHƯ SPOTIFY) -->
+  <section class="docs-shell" id="docsShell">
+    <aside class="docs-sidebar" id="docsSidebar">
+      <div class="docs-sidebar-head">
+        <button type="button" id="docsSidebarToggleBtn" class="docs-sidebar-toggle" onclick="toggleDocsSidebar()" title="Thu gọn / Mở rộng thanh mục lục">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/>
+          </svg>
+          <span class="docs-nav-text">Mục lục Hỗ trợ</span>
+        </button>
+      </div>
+
+      <div id="docsSidebarList" class="docs-sidebar-scroll"></div>
+
+      <div class="docs-sidebar-footer" title="OneBS Help Center • SLA 24/7">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span class="docs-nav-text">OneBS Help Center • SLA 24/7</span>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      <div id="docsArticleBody"></div>
+      <div id="docsPaginationRow" class="docs-pager-grid"></div>
+      <div class="docs-updated-meta">
+        Cập nhật bởi Đội ngũ Chuyên gia &amp; Hỗ trợ Kỹ thuật OneBS · Trụ sở Số 2 Nguyễn Hoàng, Mỹ Đình 2, Hà Nội
+      </div>
+    </main>
+  </section>
+
+  <script>mountOnebsFooterAndModals('contact');</script>
+  <script src="script.js"></script>
+</body>
+</html>

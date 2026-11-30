@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneBS - Trang chủ Giải pháp Quản trị Doanh nghiệp (One.POS, One.DMS, One.CRM)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <script src="layout.js"></script>
+  <script>mountOnebsHeader('home');</script>
+
+  <section id="top" class="hero-banner">
+    <div class="hero-tech-overlay"></div>
+
+    <svg class="hero-cloud-svg" width="240" height="120" viewBox="0 0 240 120" fill="none">
+      <path d="M65 95H185C207 95 225 77 225 55C225 35 209 18 189 16C180 6 165 0 148 0C120 0 96 20 91 46C85 43 78 41 70 41C45 41 25 61 25 86C25 91 43 95 65 95Z" stroke="white" stroke-width="2"/>
+    </svg>
+
+    <button class="slider-arrow left" onclick="changeSlide(-1)" title="Slide trước">❮</button>
+    <button class="slider-arrow right" onclick="changeSlide(1)" title="Slide tiếp">❯</button>
+
+    <div class="hero-container">
+      <div class="hero-text-col">
+        <h1 id="heroSlideTitle" class="hero-title">
+          Dịch vụ OneBS <span class="arrow">→</span>
+        </h1>
+        <ul id="heroSlideList" class="hero-service-list"></ul>
+
+        <div class="hero-cta-group">
+          <a href="/sanpham" class="btn-hero-primary" style="text-decoration: none; display: inline-flex; align-items: center;">
+            🛒 Khám phá Sản phẩm &amp; Bảng giá
+          </a>
+          <a href="/gioithieu" class="btn-hero-outline" style="text-decoration: none; display: inline-flex; align-items: center;">
+            🏢 Về Công ty OneBS →
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-illustration-wrap">
+        <div class="hero-circle-glow">
+          <img id="heroSlideImage" src="assets/images/hero-laptop-pos.jpg" alt="OneBS Enterprise POS &amp; Analytics Platform" />
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-dots">
+      <span class="slider-dot active" onclick="setSlide(0)"></span>
+      <span class="slider-dot" onclick="setSlide(1)"></span>
+    </div>
+  </section>
+
+  <!-- LỐI TẮT TƯƠNG TÁC TỚI CÁC TRANG NHÁNH CHUYÊN BIỆT -->
+  <section class="section-block" style="padding-bottom: 18px;">
+    <div class="section-header" style="margin-bottom: 28px;">
+      <div class="section-sub">C Á C &nbsp; P H Â N &nbsp; H Ệ &nbsp; O N E B S</div>
+      <h2 class="section-title">TRUY CẬP NHANH THEO CHUYÊN MỤC</h2>
+      <div class="onebs-divider">
+        <span class="line-yellow"></span>
+        <span class="dot-center"></span>
+        <span class="line-blue"></span>
+      </div>
+    </div>
+
+    <div class="hub-grid">
+      <a href="/gioithieu" class="hub-card">
+        <div>
+          <div class="hub-card-tag">🏢 Về Công ty OneBS</div>
+          <h3 style="font-size: 17px; margin: 6px 0;">Giới thiệu Công ty OneBS</h3>
+          <p style="font-size: 13px; color: var(--text-muted);">
+            Khám phá sứ mệnh, cơ cấu 50+ chuyên gia &amp; kỹ sư (30%/70%), giải Sao Khuê 2025 và quy trình triển khai 5 bước tương tác.
+          </p>
+        </div>
+        <span class="hub-card-cta">Xem trang Giới thiệu →</span>
+      </a>
+
+      <a href="/dichvu" class="hub-card">
+        <div>
+          <div class="hub-card-tag">💼 Tư vấn &amp; Triển khai ERP</div>
+          <h3 style="font-size: 17px; margin: 6px 0;">Dịch vụ Tư vấn &amp; Triển khai ERP</h3>
+          <p style="font-size: 13px; color: var(--text-muted);">
+            Tư vấn chuyển đổi số, triển khai SAP S/4HANA, Oracle EBS, bảo trì SLA 24/7 và công cụ ước tính lộ trình dự án.
+          </p>
+        </div>
+        <span class="hub-card-cta">Xem trang Dịch vụ →</span>
+      </a>
+
+      <a href="/sanpham" class="hub-card">
+        <div>
+          <div class="hub-card-tag">💻 Hệ sinh thái Phần mềm</div>
+          <h3 style="font-size: 17px; margin: 6px 0;">Hệ sinh thái Phần mềm OneBS</h3>
+          <p style="font-size: 13px; color: var(--text-muted);">
+            Xem chi tiết tính năng, lọc sản phẩm và đặt mua One.POS, One.DMS, One.CRM, One.EAM, One.Ecommerce &amp; Phần cứng POS.
+          </p>
+        </div>
+        <span class="hub-card-cta">Xem trang Sản phẩm →</span>
+      </a>
+
+      <a href="/giohang" class="hub-card">
+        <div>
+          <div class="hub-card-tag">🧾 Thanh toán Trực tuyến</div>
+          <h3 style="font-size: 17px; margin: 6px 0;">Giỏ hàng &amp; Thanh toán VietQR</h3>
+          <p style="font-size: 13px; color: var(--text-muted);">
+            Quản lý số lượng, áp mã ưu đãi ONEBS10 / VIP500 và thanh toán trực tuyến qua VietQR, Thẻ Ngân hàng hoặc Tiền mặt.
+          </p>
+        </div>
+        <span class="hub-card-cta">Mở trang Giỏ hàng →</span>
+      </a>
+
+      <a href="/donhang" class="hub-card">
+        <div>
+          <div class="hub-card-tag">📦 Bản quyền &amp; Kho Ứng dụng</div>
+          <h3 style="font-size: 17px; margin: 6px 0;">Đơn hàng &amp; Kho Ứng dụng</h3>
+          <p style="font-size: 13px; color: var(--text-muted);">
+            Quản lý License Key trên PostgreSQL (Xem/Sửa/Xóa/Gộp trùng) và mở chạy trực tiếp ứng dụng One.POS, One.DMS, One.CRM.
+          </p>
+        </div>
+        <span class="hub-card-cta">Quản lý Đơn hàng →</span>
+      </a>
+
+      <a href="/lienhe" class="hub-card">
+        <div>
+          <div class="hub-card-tag">💬 Tư vấn &amp; Hỗ trợ 24/7</div>
+          <h3 style="font-size: 17px; margin: 6px 0;">Liên hệ &amp; Đặt lịch Demo 24/7</h3>
+          <p style="font-size: 13px; color: var(--text-muted);">
+            Kết nối trực tiếp đội ngũ kỹ sư qua Email : Hongth@onebs.vn, Zalo OA hoặc Hotline 0912.381.828 / 0982.300.211.
+          </p>
+        </div>
+        <span class="hub-card-cta">Gửi yêu cầu ngay →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4 GIẢI PHÁP NỔI BẬT -->
+  <section id="featuredSolutionsSection" class="section-block">
+    <div class="section-header">
+      <div class="section-sub">G I Ả I &nbsp; P H Á P &nbsp; T I Ê U &nbsp; B I Ể U</div>
+      <h2 class="section-title">CUNG CẤP GIẢI PHÁP TOÀN DIỆN</h2>
+      <div class="onebs-divider">
+        <span class="line-yellow"></span>
+        <span class="dot-center"></span>
+        <span class="line-blue"></span>
+      </div>
+    </div>
+
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <div class="solution-img-box" onclick="openServiceDetail('PKG01')" style="cursor: pointer;" title="Xem chi tiết One.POS">
+          <img src="assets/images/omni-pos-store.jpg" alt="One.POS" />
+          <span class="solution-badge">🔥 Ứng dụng Bán lẻ</span>
+        </div>
+        <div class="solution-body">
+          <div>
+            <h3 onclick="openServiceDetail('PKG01')" style="cursor: pointer;">Hệ thống Bán lẻ tại quầy One.POS</h3>
+            <p>Ứng dụng quản lý bán hàng và thu ngân cho chuỗi cửa hàng, siêu thị mini, F&amp;B. Mua xong mở chạy ngay trên Web POS.</p>
+            <button type="button" class="solution-detail-link" onclick="openServiceDetail('PKG01')">🔍 Xem chi tiết tính năng →</button>
+          </div>
+          <div class="solution-price-row">
+            <div class="price-tag">3.600.000 ₫ <small>/ năm</small></div>
+            <button class="btn btn-primary" onclick="quickOrderProduct('PKG01')">🛒 Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-card">
+        <div class="solution-img-box" onclick="openServiceDetail('PKG02')" style="cursor: pointer;" title="Xem chi tiết One.DMS">
+          <img src="assets/images/omni-dms-warehouse.jpg" alt="One.DMS" />
+          <span class="solution-badge">🌐 Ứng dụng Phân phối</span>
+        </div>
+        <div class="solution-body">
+          <div>
+            <h3 onclick="openServiceDetail('PKG02')" style="cursor: pointer;">Quản lý Kênh phân phối One.DMS</h3>
+            <p>Ứng dụng điều hành chuỗi phân phối từ Nhà sản xuất đến NPP, Đại lý. Duyệt đơn NPP &amp; giám sát Salesman GPS.</p>
+            <button type="button" class="solution-detail-link" onclick="openServiceDetail('PKG02')">🔍 Xem chi tiết tính năng →</button>
+          </div>
+          <div class="solution-price-row">
+            <div class="price-tag">8.500.000 ₫ <small>/ gói</small></div>
+            <button class="btn btn-primary" onclick="quickOrderProduct('PKG02')">🛒 Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-card">
+        <div class="solution-img-box" onclick="openServiceDetail('PKG03')" style="cursor: pointer;" title="Xem chi tiết One.CRM">
+          <img src="assets/images/omni-crm-team.jpg" alt="One.CRM" />
+          <span class="solution-badge">👑 Ứng dụng CSKH</span>
+        </div>
+        <div class="solution-body">
+          <div>
+            <h3 onclick="openServiceDetail('PKG03')" style="cursor: pointer;">Quản lý &amp; CSKH Đa kênh One.CRM</h3>
+            <p>Quản lý hồ sơ khách hàng 360 độ, tích điểm thành viên VIP và gửi chiến dịch chăm sóc khách hàng qua Zalo ZNS.</p>
+            <button type="button" class="solution-detail-link" onclick="openServiceDetail('PKG03')">🔍 Xem chi tiết tính năng →</button>
+          </div>
+          <div class="solution-price-row">
+            <div class="price-tag">4.800.000 ₫ <small>/ năm</small></div>
+            <button class="btn btn-primary" onclick="quickOrderProduct('PKG03')">🛒 Mua ngay</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-card">
+        <div class="solution-img-box" onclick="openServiceDetail('ERP01')" style="cursor: pointer;" title="Xem chi tiết Dịch vụ ERP">
+          <img src="assets/images/omni-erp-boardroom.jpg" alt="Dịch vụ ERP" />
+          <span class="solution-badge">💼 Dịch vụ ERP Quốc tế</span>
+        </div>
+        <div class="solution-body">
+          <div>
+            <h3 onclick="openServiceDetail('ERP01')" style="cursor: pointer;">Dịch vụ Tư vấn &amp; Triển khai SAP / Oracle ERP</h3>
+            <p>Tư vấn chuyển đổi số, triển khai và bảo trì hệ thống ERP. Theo dõi tiến độ Blueprint &amp; hỗ trợ SLA 24/7.</p>
+            <button type="button" class="solution-detail-link" onclick="openServiceDetail('ERP01')">🔍 Xem chi tiết dịch vụ →</button>
+          </div>
+          <div class="solution-price-row">
+            <div class="price-tag">15.000.000 ₫ <small>/ gói</small></div>
+            <button class="btn btn-primary" onclick="quickOrderProduct('ERP01')">🛒 Mua ngay</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>mountOnebsFooterAndModals('home');</script>
+  <script src="script.js"></script>
+</body>
+</html>

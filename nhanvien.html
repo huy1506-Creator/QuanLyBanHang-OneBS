@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneBS Operations Desk | Cổng Nhân Viên</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="staff-portal" data-portal="staff">
+  <!-- MÀN HÌNH ĐĂNG NHẬP RIÊNG CHO NHÂN VIÊN (CHƯA ĐĂNG NHẬP) -->
+  <div id="staffAuthGate" class="app-auth-screen app-auth-staff">
+    <a href="/" class="btn btn-outline app-auth-home-btn" title="Quay về Trang chủ OneBS">← Về Trang chủ</a>
+    <button type="button" id="themeToggleBtn" class="btn-theme-toggle js-theme-toggle-btn app-auth-theme-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối">
+      🌙
+    </button>
+
+    <div class="app-auth-card">
+      <div class="app-auth-brand">
+        <div class="logo-circle small"><span>O</span></div>
+        <div>
+          <div class="app-auth-brand-name">OneBS Operations</div>
+          <div class="app-auth-brand-sub">Bàn làm việc Nhân Viên</div>
+        </div>
+      </div>
+
+      <h1 class="app-auth-heading">Đăng nhập Nhân Viên</h1>
+      <p class="app-auth-desc">
+        Sử dụng tài khoản Nhân viên được cấp để đối soát đơn chuyển khoản VietQR, cấp License Key và xử lý yêu cầu hỗ trợ.
+      </p>
+
+      <div id="staffAuthError" class="portal-auth-error" style="display: none;"></div>
+
+      <form onsubmit="submitPortalLogin(event, 'staff')" novalidate>
+        <div class="form-group">
+          <label for="staffLoginUsername">Tên đăng nhập / Email / SĐT *</label>
+          <input type="text" id="staffLoginUsername" class="input" placeholder="Nhập tài khoản nhân viên" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="staffLoginPassword">Mật khẩu *</label>
+          <div class="app-pass-wrap">
+            <input type="password" id="staffLoginPassword" class="input" placeholder="Nhập mật khẩu" autocomplete="current-password" required />
+            <button type="button" class="app-pass-toggle" onclick="togglePasswordInput('staffLoginPassword', this)" title="Hiện / ẩn mật khẩu">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary app-auth-submit">
+          Đăng nhập vào Ca làm việc
+        </button>
+
+        <button type="button" class="app-demo-fill-btn" onclick="fillPortalAccount('staff', 'nhanvien01', 'Staff@2025')">
+          <span>⚡ Điền nhanh tài khoản thử nghiệm</span>
+          <code>nhanvien01</code>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- KHÔNG GIAN LÀM VIỆC 2 CỘT (CHỈ HIỆN SAU KHI ĐĂNG NHẬP) -->
+  <div id="staffPortalWorkspace" class="app-shell" style="display: none;">
+    <aside class="app-sidebar" id="staffSidebar">
+      <div class="app-sidebar-top">
+        <a href="/" class="app-brand-mini" title="Về Trang chủ OneBS" style="text-decoration: none;">
+          <div class="logo-circle small"><span>O</span></div>
+          <div class="app-brand-meta">
+            <strong>OneBS</strong>
+            <span>Operations</span>
+          </div>
+        </a>
+        <button type="button" id="staffSidebarToggle" class="app-sidebar-toggle" onclick="toggleAppSidebar('staffPortalWorkspace')" title="Thu gọn / Mở rộng thanh bên">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"/><line x1="9" y1="3" x2="9" y2="21"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="app-sidebar-nav" aria-label="Điều hướng Nhân viên">
+        <button type="button" class="app-nav-item active" id="staffNavOrders" onclick="switchStaffTab('orders')" title="Đơn hàng VietQR">
+          <span class="app-nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span class="app-nav-label">Đơn hàng VietQR</span>
+          <span id="staffPendingBadge" class="app-nav-badge">0</span>
+        </button>
+
+        <button type="button" class="app-nav-item" id="staffNavContacts" onclick="switchStaffTab('contacts')" title="Phiếu CSKH &amp; Demo">
+          <span class="app-nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <span class="app-nav-label">Phiếu CSKH &amp; Demo</span>
+          <span id="staffTicketsBadge" class="app-nav-badge muted">0</span>
+        </button>
+
+        <a href="/" class="app-nav-item app-nav-home" title="Về Trang chủ (index.html)">
+          <span class="app-nav-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          <span class="app-nav-label">Về Trang chủ</span>
+        </a>
+      </nav>
+
+      <div class="app-sidebar-footer">
+        <div class="app-user-card">
+          <div class="app-user-avatar role-badge-staff" id="staffSidebarAvatar">NV</div>
+          <div class="app-user-meta">
+            <strong id="staffSidebarName">Nhân Viên</strong>
+            <span>Nhân Viên Vận hành</span>
+          </div>
+        </div>
+        <div class="app-footer-actions">
+          <button type="button" class="btn-theme-toggle js-theme-toggle-btn" onclick="toggleTheme()" title="Chuyển chế độ Sáng / Tối">🌙</button>
+          <button type="button" class="btn btn-outline app-logout-btn" onclick="logoutUser()" title="Đăng xuất">
+            <span class="app-logout-text">Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-topbar">
+        <div>
+          <h1 id="staffViewTitle" class="app-page-title">Duyệt Đơn hàng VietQR</h1>
+          <p id="staffPortalMeta" class="app-page-sub">Đối soát thanh toán chuyển khoản và kích hoạt License Key tự động.</p>
+        </div>
+        <div class="app-topbar-tools">
+          <div class="app-search-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="staffSearchInput" placeholder="Tìm mã đơn, tên khách, SĐT..." oninput="handleStaffSearch(this.value)" />
+          </div>
+          <button type="button" class="btn btn-outline app-refresh-btn" onclick="loadStaffOrdersAndContacts()">🔄 Làm mới</button>
+          <a href="/" class="btn btn-outline app-home-chip" title="Quay về Trang chủ (index.html)">🏠 Trang chủ</a>
+        </div>
+      </header>
+
+      <section id="staffStatsGrid" class="app-kpi-grid"></section>
+
+      <!-- TAB 1: DUYỆT ĐƠN HÀNG VIETQR -->
+      <section id="staffTabOrders" class="app-panel">
+        <div class="app-panel-card">
+          <div class="app-panel-head">
+            <div class="app-filter-pills" id="staffOrderFilterRow">
+              <button type="button" class="pos-cat-btn active" onclick="filterStaffOrders('pending_approval', this)">⏳ Chờ duyệt</button>
+              <button type="button" class="pos-cat-btn" onclick="filterStaffOrders('paid', this)">✅ Đã duyệt</button>
+              <button type="button" class="pos-cat-btn" onclick="filterStaffOrders('rejected', this)">✕ Từ chối</button>
+              <button type="button" class="pos-cat-btn" onclick="filterStaffOrders('ALL', this)">Tất cả</button>
+            </div>
+          </div>
+          <div id="staffOrdersList" class="vault-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: XỬ LÝ PHIẾU CSKH & DEMO -->
+      <section id="staffTabContacts" class="app-panel" style="display: none;">
+        <div class="app-panel-card">
+          <div class="app-panel-head">
+            <div class="app-filter-pills" id="staffContactFilterRow">
+              <button type="button" class="pos-cat-btn active" onclick="filterStaffContacts('ALL', this)">Tất cả phiếu</button>
+              <button type="button" class="pos-cat-btn" onclick="filterStaffContacts('new', this)">🔵 Mới tiếp nhận</button>
+              <button type="button" class="pos-cat-btn" onclick="filterStaffContacts('processing', this)">🟡 Đang tư vấn</button>
+              <button type="button" class="pos-cat-btn" onclick="filterStaffContacts('done', this)">🟢 Đã hoàn tất</button>
+            </div>
+          </div>
+          <div id="staffContactsList" class="vault-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="onebsToast" class="onebs-toast" aria-live="polite"></div>
+  <script src="layout.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

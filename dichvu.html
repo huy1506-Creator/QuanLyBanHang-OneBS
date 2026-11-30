@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dịch vụ Tư vấn Chuyển đổi số &amp; Triển khai ERP | OneBS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="services">
+  <script src="layout.js"></script>
+  <script>mountOnebsHeader('services');</script>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <nav class="breadcrumb-nav">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <span>Dịch vụ OneBS</span>
+      </nav>
+      <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 6px;">DỊCH VỤ TƯ VẤN CHUYỂN ĐỔI SỐ &amp; TRIỂN KHAI ERP</h1>
+      <p style="font-size: 14px; color: rgba(255, 255, 255, 0.85);">
+        Chọn từng dịch vụ bên dưới để xem chi tiết hạng mục bàn giao, ước tính thời gian triển khai theo quy mô và đặt lịch khảo sát.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;">
+      <button type="button" class="pos-cat-btn svc-filter-btn active" onclick="filterServicesPage('ALL', this)">Tất cả dịch vụ (4)</button>
+      <button type="button" class="pos-cat-btn svc-filter-btn" onclick="filterServicesPage('SVC_DX', this)">💼 Tư vấn Chuyển đổi số</button>
+      <button type="button" class="pos-cat-btn svc-filter-btn" onclick="filterServicesPage('SVC_SAP', this)">🏢 SAP S/4HANA</button>
+      <button type="button" class="pos-cat-btn svc-filter-btn" onclick="filterServicesPage('SVC_ORACLE', this)">🌐 Oracle EBS &amp; NetSuite</button>
+      <button type="button" class="pos-cat-btn svc-filter-btn" onclick="filterServicesPage('ERP02', this)">🛠️ Bảo trì &amp; Vận hành 24/7</button>
+    </div>
+
+    <div class="services-split">
+      <div id="servicesPageList" class="svc-list-col"></div>
+      <div id="servicesPageInspector" class="svc-inspector-card"></div>
+    </div>
+  </section>
+
+  <script>mountOnebsFooterAndModals('services');</script>
+  <script src="script.js"></script>
+</body>
+</html>

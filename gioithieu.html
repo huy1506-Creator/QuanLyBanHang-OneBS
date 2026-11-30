@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới thiệu Công ty Cổ phần OneBS | Năng lực &amp; Quy trình Triển khai</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="about">
+  <script src="layout.js"></script>
+  <script>mountOnebsHeader('about');</script>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <nav class="breadcrumb-nav">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <span>Giới thiệu OneBS</span>
+      </nav>
+      <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 6px;">GIỚI THIỆU VỀ CÔNG TY CỔ PHẦN ONEBS</h1>
+      <p style="font-size: 14px; color: rgba(255, 255, 255, 0.85);">
+        Đối tác tin cậy trong tư vấn chuyển đổi số, triển khai ERP quốc tế (SAP / Oracle / Odoo) và hệ sinh thái phần mềm OneBS.
+      </p>
+    </div>
+  </section>
+
+  <!-- GIỚI THIỆU TƯƠNG TÁC -->
+  <section id="aboutSection" class="about-section" style="padding-top: 40px;">
+    <div class="about-container">
+      <!-- 4 Thẻ chỉ số tương tác -->
+      <div class="about-stats-grid">
+        <button type="button" class="about-stat-card" onclick="switchAboutTab('team', true)">
+          <div class="about-stat-value">50+</div>
+          <div class="about-stat-label">Chuyên gia Tư vấn &amp; Kỹ sư</div>
+          <div class="about-stat-hint">Xem cơ cấu đội ngũ →</div>
+        </button>
+        <button type="button" class="about-stat-card" onclick="switchAboutTab('team', true)">
+          <div class="about-stat-value">30% / 70%</div>
+          <div class="about-stat-label">Nghiệp vụ ERP / Cloud · Mobile · IoT</div>
+          <div class="about-stat-hint">Khám phá năng lực →</div>
+        </button>
+        <button type="button" class="about-stat-card" onclick="switchAboutTab('awards', true)">
+          <div class="about-stat-value">Sao Khuê 2025</div>
+          <div class="about-stat-label">Giải thưởng One.EAM Doanh nghiệp lớn</div>
+          <div class="about-stat-hint">Xem dấu ấn dự án →</div>
+        </button>
+        <button type="button" class="about-stat-card" onclick="switchAboutTab('process', true)">
+          <div class="about-stat-value">99.9% SLA</div>
+          <div class="about-stat-label">Quy trình 5 bước &amp; Bảo trì 24/7</div>
+          <div class="about-stat-hint">Xem quy trình triển khai →</div>
+        </button>
+      </div>
+
+      <!-- Khung Tab Tương tác -->
+      <div class="about-interactive-card">
+        <div class="about-tabs" role="tablist">
+          <button type="button" class="about-tab-btn active" data-about-tab="mission" onclick="switchAboutTab('mission')">
+            🎯 Sứ mệnh &amp; Nguồn gốc
+          </button>
+          <button type="button" class="about-tab-btn" data-about-tab="team" onclick="switchAboutTab('team')">
+            👥 Đội ngũ &amp; Năng lực
+          </button>
+          <button type="button" class="about-tab-btn" data-about-tab="awards" onclick="switchAboutTab('awards')">
+            🏆 Thành tựu &amp; Khách hàng
+          </button>
+          <button type="button" class="about-tab-btn" data-about-tab="process" onclick="switchAboutTab('process')">
+            🧭 Quy trình Triển khai 5 Bước
+          </button>
+        </div>
+
+        <div id="aboutTabContent" class="about-tab-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HỎI ĐÁP TƯƠNG TÁC (FAQ ACCORDION) -->
+  <section class="page-section" style="padding-top: 38px;">
+    <div class="section-header" style="margin-bottom: 24px;">
+      <div class="section-sub">C Â U &nbsp; H Ỏ I &nbsp; T H Ư Ờ N G &nbsp; G Ặ P</div>
+      <h2 class="section-title">TÌM HIỂU THÊM VỀ NĂNG LỰC ONEBS</h2>
+      <div class="onebs-divider">
+        <span class="line-yellow"></span>
+        <span class="dot-center"></span>
+        <span class="line-blue"></span>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button type="button" class="faq-question" onclick="toggleFaqItem(this)">
+          <span>1. OneBS khác gì khi triển khai cả phần mềm nội bộ (One.POS / One.DMS / One.CRM) lẫn ERP quốc tế (SAP / Oracle)?</span>
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">
+          Thay vì dùng phần mềm bán lẻ rời rạc thiếu đồng bộ với kế toán doanh nghiệp, OneBS vừa làm chủ sản phẩm vận hành tuyến đầu (<strong>One.POS, One.DMS, One.CRM, One.EAM, One.Ecommerce</strong>), vừa sở hữu 30% chuyên gia ERP giàu kinh nghiệm triển khai <strong>SAP S/4HANA, Oracle EBS và Odoo</strong> — giúp dữ liệu bán hàng, tồn kho và tài chính khớp 100% theo thời gian thực.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question" onclick="toggleFaqItem(this)">
+          <span>2. Doanh nghiệp quy mô vừa hoặc chuỗi cửa hàng mới có thể bắt đầu dùng thử từng phân hệ không?</span>
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">
+          Có. Bạn có thể bắt đầu ngay với gói <strong>One.POS</strong> (tại quầy thu ngân), <strong>One.CRM</strong> hoặc <strong>One.DMS</strong> tại trang <a href="/sanpham" style="color: var(--onebs-blue); font-weight: 700;">Sản phẩm</a> rồi mở rộng lên toàn hệ thống ERP khi quy mô chi nhánh tăng lên mà không cần thay đổi dữ liệu nền tảng.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question" onclick="toggleFaqItem(this)">
+          <span>3. Chế độ hỗ trợ kỹ thuật &amp; bảo hành sau Go-Live của OneBS hoạt động như thế nào?</span>
+          <span class="faq-chevron">▾</span>
+        </button>
+        <div class="faq-answer">
+          OneBS vận hành đội ngũ hỗ trợ Helpdesk SLA 24/7 (cam kết phản hồi sự cố khẩn cấp trong ≤ 15 phút và 99.9% Uptime), đồng hành xuyên suốt giai đoạn khóa sổ kế toán, mở rộng chi nhánh mới và nâng cấp phiên bản hàng năm.
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
+      <a href="/dichvu" class="btn btn-primary" style="text-decoration: none;">💼 Xem Dịch vụ Tư vấn ERP</a>
+      <a href="/sanpham" class="btn btn-outline" style="text-decoration: none;">💻 Xem Bảng giá Sản phẩm</a>
+      <a href="/lienhe?topic=ERP" class="btn btn-success" style="text-decoration: none;">📞 Đặt lịch Tư vấn Miễn phí</a>
+    </div>
+  </section>
+
+  <script>mountOnebsFooterAndModals('about');</script>
+  <script src="script.js"></script>
+</body>
+</html>
