@@ -39,7 +39,9 @@ const BLOCKED_STATIC_PATHS = new Set([
   '/package.json',
   '/package-lock.json',
   '/readme.md',
-  '/chay_web.bat'
+  '/chay_web.bat',
+  '/api/index.js',
+  '/vercel.json'
 ]);
 
 function isBlockedStaticRequest(reqPath) {
@@ -86,10 +88,14 @@ function validateRegisterInput({ username, pass, fullName, phone, email }) {
 }
 
 function createApp(customPool = null) {
+  const dbUrl = process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/onebs_db';
+  const isRemoteDb = Boolean(process.env.DATABASE_URL) && !/localhost|127\.0\.0\.1/i.test(dbUrl);
   const pool =
     customPool ||
     new Pool({
-      connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/onebs_db'
+      connectionString: dbUrl,
+      connectionTimeoutMillis: 2500,
+      ...(isRemoteDb ? { ssl: { rejectUnauthorized: false } } : {})
     });
 
   const app = express();
@@ -104,7 +110,17 @@ function createApp(customPool = null) {
     return next();
   });
 
+  // Nếu chạy trên Vercel mà chưa cấu hình DATABASE_URL đám mây, trả 503 ngay để Frontend tự chuyển Demo Offline
+  if (!customPool && process.env.VERCEL && !process.env.DATABASE_URL) {
+    app.use('/api', (req, res) => {
+      return res.status(503).json({
+        error: 'Máy chủ Vercel chưa cấu hình DATABASE_URL PostgreSQL (đang chạy chế độ Demo Frontend).'
+      });
+    });
+  }
+
   app.use(express.static(__dirname, { extensions: ['html'], dotfiles: 'deny' }));
+  app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
   // Gắn API Chatbot Tư vấn & Hỗ trợ Tự động OneBS (kết nối trực tiếp PostgreSQL)
   app.use('/api/chatbot', createChatbotRouter({ pool }));
@@ -925,12 +941,17 @@ function createApp(customPool = null) {
   return { app, pool, initPostgresDatabase };
 }
 
+const defaultBundle = createApp();
+const defaultApp = defaultBundle.app;
+defaultApp.createApp = createApp;
+defaultApp.isBlockedStaticRequest = isBlockedStaticRequest;
+defaultApp.validateRegisterInput = validateRegisterInput;
+
 if (require.main === module) {
-  const { app, initPostgresDatabase } = createApp();
-  app.listen(PORT, async () => {
-    await initPostgresDatabase();
+  defaultApp.listen(PORT, async () => {
+    await defaultBundle.initPostgresDatabase();
     console.log(`🚀 Server OneBS (PostgreSQL + JWT + scrypt) đang chạy tại http://localhost:${PORT}`);
   });
 }
 
-module.exports = { createApp, isBlockedStaticRequest, validateRegisterInput };
+module.exports = defaultApp;
