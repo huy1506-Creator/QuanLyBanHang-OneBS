@@ -121,7 +121,7 @@ const DEFAULT_USERS = [
     email: 'admin@onebs.vn',
     company: 'Công ty Cổ phần OneBS',
     role: 'admin',
-    passHashes: ['h64$e700904197f95de3', 'h64$24a7cbaa26514c07']
+    passHashes: ['h64$424b819020dee473', 'h64$b6d97de1a2abc628']
   },
   {
     id: 2,
@@ -131,7 +131,7 @@ const DEFAULT_USERS = [
     email: 'Hongth@onebs.vn',
     company: 'Chuỗi Siêu thị Mini Minh Phát',
     role: 'customer',
-    passHashes: ['h64$55a40f2c1a0483d1', 'h64$e700904197f95de3']
+    passHashes: ['h64$d93f067d24a64345', 'h64$424b819020dee473']
   },
   {
     id: 3,
@@ -141,7 +141,7 @@ const DEFAULT_USERS = [
     email: 'staff@onebs.vn',
     company: 'Công ty Cổ phần OneBS',
     role: 'staff',
-    passHashes: ['h64$23665646dac899d4', 'h64$e700904197f95de3']
+    passHashes: ['h64$40ec0c51bfbb5ca0', 'h64$424b819020dee473']
   }
 ];
 
@@ -368,7 +368,7 @@ function getUsersDB() {
       delete next.password;
       changed = true;
     }
-    if (defMatch && (!Array.isArray(next.passHashes) || next.passHashes.length === 0)) {
+    if (defMatch && JSON.stringify(next.passHashes) !== JSON.stringify(defMatch.passHashes)) {
       next.passHashes = [...defMatch.passHashes];
       changed = true;
     }
