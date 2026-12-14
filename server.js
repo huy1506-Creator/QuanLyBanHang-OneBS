@@ -45,7 +45,13 @@ const BLOCKED_STATIC_PATHS = new Set([
 ]);
 
 function isBlockedStaticRequest(reqPath) {
-  const lower = decodeURIComponent(String(reqPath || '')).toLowerCase();
+  let decoded = String(reqPath || '');
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch (e) {
+    return true;
+  }
+  const lower = decoded.toLowerCase();
   if (BLOCKED_STATIC_PATHS.has(lower)) return true;
   if (lower.startsWith('/.env') || lower.includes('/.git') || lower.startsWith('/node_modules') || lower.startsWith('/tests')) {
     return true;
