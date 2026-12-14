@@ -1,19 +1,16 @@
 // sanpham.js – mã riêng cho trang Sản phẩm
 // Đảm bảo rằng script.js đã được tải trước (đã có trong sanpham.html).
 
-// Khi DOM sẵn sàng, khởi chạy các hàm hiển thị catalog và thiết lập bộ lọc.
 document.addEventListener('DOMContentLoaded', () => {
-  // Đảm bảo hàm renderCatalog được định nghĩa trong script.js
-  if (typeof renderCatalog === 'function') {
+  const grid = document.getElementById('posItemsGrid');
+  if (grid && !grid.children.length && typeof renderCatalog === 'function') {
     renderCatalog();
   }
 
-  // Thiết lập bộ lọc nhanh nếu có các phần tử filter trong HTML.
   const filterSelect = document.getElementById('catalogCategory');
-  if (filterSelect) {
+  if (filterSelect && typeof filterCatalog === 'function') {
     filterSelect.addEventListener('change', (e) => {
-      const cat = e.target.value;
-      filterCatalog(cat, null);
+      filterCatalog(e.target.value, null);
     });
   }
 });
